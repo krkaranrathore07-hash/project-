@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:#0a0a0c;
+  color:#fff;
+  font-family:'Inter',sans-serif;
+  overflow-x:hidden;
+}
+.page{
+  min-height:100vh;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+  padding:2rem;
+}
+.page.active{display:flex}
+
+h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3rem,9vw,6rem);
+  background:linear-gradient(to right,#fff,#ff3366);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.btn{
+  margin-top:2rem;
+  padding:1rem 2.5rem;
+  border:none;
+  border-radius:50px;
+  background:#ff3366;
+  color:#fff;
+  font-size:1.1rem;
+  cursor:pointer;
+  box-shadow:0 15px 30px rgba(255,51,102,.5);
+}
+.btn:hover{transform:scale(1.05)}
+
+.heart{
+  position:absolute;
+  font-size:22px;
+  animation:float 10s linear infinite;
+  opacity:.4;
+}
+@keyframes float{
+  0%{transform:translateY(100vh) scale(.5)}
+  100%{transform:translateY(-10vh) scale(1.2)}
+}
+
+/* Hero Emoji */
+#msgEmoji{
+  font-size:10vw;
+  display:none;
+  cursor:pointer;
+  margin-top:2rem;
+}
+
+/* Scroll */
+#thread{
+  width:10px;height:60px;
+  background:#fff;border-radius:5px;
+  cursor:pointer;margin-bottom:10px;
+}
+#letter{
+  background:rgba(255,255,255,0.1);
+  color:#fff;
+  padding:30px;
+  width:70vw;
+  max-width:520px;
+  border-radius:10px;
+  box-shadow:0 25px 50px rgba(0,0,0,.4);
+  display:none;
+  transform-origin:top;
+  animation:unfold 1.5s forwards;
+}
+@keyframes unfold{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+
+/* Boxes */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  width:80vw;
+  margin-bottom:2rem;
+}
+.box{
+  height:100px;
+  background:rgba(255,255,255,.15);
+  border-radius:15px;
+  font-size:40px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+}
+
+/* Final */
+#final img{
+  width:400px;
+  height:400px;
+  object-fit:cover;
+  border-radius:12px;
+  box-shadow:0 20px 40px rgba(0,0,0,.6);
+}
+#name{
+  margin-top:15px;
+  font-size:2.2rem;
+  font-family:'Playfair Display',serif;
+}
+</style>
+</head>
+<body>
+
+<!-- Floating hearts -->
+<script>
+for(let i=0;i<60;i++){
+ let h=document.createElement("div");
+ h.className="heart";
+ h.innerText="❤️";
+ h.style.left=Math.random()*100+"vw";
+ h.style.animationDelay=Math.random()*10+"s";
+ document.body.appendChild(h);
+}
+</script>
+
+<!-- YouTube Background Music -->
+<iframe
+ id="ytMusic"
+ width="0" height="0"
+ src="https://www.youtube.com/embed/5u4xTa3LR2U?start=44&end=140&autoplay=1&loop=1&playlist=5u4xTa3LR2U&mute=1&controls=0"
+ allow="autoplay"
+></iframe>
+
+<!-- HERO -->
+<div class="page active" id="hero">
+  <h1>Happy Birthday 🎉</h1>
+  <p>To My Beautiful Love 💖</p>
+  <button class="btn" id="openBtn">Open My Heart</button>
+  <div id="msgEmoji">💌</div>
+</div>
+
+<!-- SCROLL -->
+<div class="page" id="scrollPage">
+  <div id="thread" onclick="openLetter()"></div>
+  <div id="letter">
+    <p id="text"></p>
+    <button class="btn" onclick="goBoxes()">Next ➜</button>
+  </div>
+</div>
+
+<!-- BOXES -->
+<div class="page" id="boxPage">
+  <div class="grid" id="grid"></div>
+  <button class="btn" onclick="goFinal()">Next ➜</button>
+</div>
+
+<!-- FINAL -->
+<div class="page" id="final">
+  <img
+  src="https://yt3.googleusercontent.com/F7qxVkXyIgYI1UbpKau1imuhcgkfuDZD8-SUI1V4gagQFnuK0mUKwR5Wcf8kHHRkwsw27z0=s900-c-k-c0x00ffffff-no-rj"
+  alt="Love Image"
+  style="width: 100%;  max-width:350px; border-radius: 15px;"
+  >
+  <div id="name"></div>
+</div>
+
+<script>
+const wishes=`Happy Birthday My Sweet Heart 💕\n
+You are the most beautiful part of my life.\n
+Your smile makes everything brighter.\n
+They say the stars align once in a lifetime to create something truly beautiful. Watching you grow, laugh, and conquer the world has been my favorite story to witness. Today isn't just a celebration of your birth—it's a celebration of every life you've touched just by being exactly who you are.\n
+May your dreams come true today and always 🌹✨`;
+
+// HERO -> Emoji click logic
+const openBtn=document.getElementById("openBtn");
+const msgEmoji=document.getElementById("msgEmoji");
+openBtn.onclick=function(){
+  openBtn.style.display="none";
+  msgEmoji.style.display="block";
+
+  // Unmute music
+  let yt=document.getElementById("ytMusic");
+  yt.src=yt.src.replace("mute=1","mute=0");
+}
+
+msgEmoji.onclick=function(){
+  document.getElementById("hero").classList.remove("active");
+  document.getElementById("scrollPage").classList.add("active");
+  openLetter();
+}
+
+// Letter typewriter
+function openLetter(){
+  document.getElementById("letter").style.display="block";
+  let i=0;
+  function type(){
+    if(i<wishes.length){
+      document.getElementById("text").innerHTML+=wishes.charAt(i);
+      i++;
+      setTimeout(type,40);
+    }
+  }
+  type();
+  document.getElementById("thread").onclick=null;
+}
+
+// Boxes page
+function goBoxes(){
+  document.getElementById("scrollPage").classList.remove("active");
+  document.getElementById("boxPage").classList.add("active");
+
+  const emojis=["🌹","💍","❤️","💖","✨","🥰"];
+  let grid=document.getElementById("grid");
+  grid.innerHTML="";
+  for(let i=0;i<9;i++){
+    let b=document.createElement("div");
+    b.className="box";
+    b.innerText="❓";
+    b.onclick=()=>b.innerText=emojis[Math.floor(Math.random()*emojis.length)];
+    grid.appendChild(b);
+  }
+}
+
+// Final page
+function goFinal(){
+  document.getElementById("boxPage").classList.remove("active");
+  document.getElementById("final").classList.add("active");
+
+  const name="Happiest Birthday My Love ❤️ I know that we both are very far from each other and our meeting will also happen as per destiny but I remember you every day, every hour, every minute, every second, every moment and I want to hug you tightly when we meet and My love for you will never decrease, I love you so much 💕 And I Ask You Something..............       Will You Merry Me💍";
+  let i=0;
+  function typeName(){
+    if(i<name.length){
+      document.getElementById("name").innerHTML+=name.charAt(i);
+      i++;
+      setTimeout(typeName,80);
+    }
+  }
+  typeName();
+}
+</script>
+</body>
+</html>
